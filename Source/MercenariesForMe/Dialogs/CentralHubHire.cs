@@ -623,12 +623,12 @@ public class CentralHubHire : Window
             return;
         }
 
-        if (trader == null)
-        {
-            Log.Warning("Current trader is null");
-            Close();
-            return;
-        }
+        //if (trader == null)
+        //{
+        //    Log.Warning("Current trader is null");
+        //    Close();
+        //    return;
+        //}
 
         money = (from t in Utils.AllLocalSilverForTrade(map)
             where t.def == ThingDefOf.Silver

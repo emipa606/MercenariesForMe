@@ -6,4 +6,34 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="MercenariesForMe/MercenariesForMe.csproj" Type="dac04ec4-3015-91d3-cf4b-00c04f79efbc" />
+  <Folder Name="/XML/1.6/Defs/ThingDefs_Misc/">
+    <File Path="../1.6/Defs/ThingDefs_Misc/Apparel_Various.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Patches/">
+    <File Path="../1.6/Patches/Patch.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/JobDefs/">
+    <File Path="../1.6/Defs/JobDefs/Jobs_Work.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/FactionDefs/">
+    <File Path="../1.6/Defs/FactionDefs/Factions_Misc.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/MainButtonDefs/">
+    <File Path="../1.6/Defs/MainButtonDefs/MainButtons.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/">
+    <File Path="../1.6/Defs/CustomChoiceLetters.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/PawnKindDefs_Humanlikes/">
+    <File Path="../1.6/Defs/PawnKindDefs_Humanlikes/PawnKinds.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/Incidents/">
+    <File Path="../1.6/Defs/Incidents/Incidents.xml" />
+  </Folder>
+  <Folder Name="/XML/1.6/Defs/WorldObjectDefs/">
+    <File Path="../1.6/Defs/WorldObjectDefs/WorldObjects.xml" />
+  </Folder>
 </Solution>

@@ -1914,30 +1914,6 @@ internal static class Utils
         }
     }
 
-    private static void ClearCachedDisabledWorkTypes(this Pawn pawn)
-    {
-        if (pawn != null)
-        {
-            typeof(Pawn).GetField("cachedDisabledWorkTypes", BindingFlags.Instance | BindingFlags.NonPublic)
-                ?.SetValue(pawn, null);
-        }
-    }
-
-    private static void ClearCachedDisabledSkillRecords(this Pawn pawn)
-    {
-        if (pawn.skills is not { skills: not null })
-        {
-            return;
-        }
-
-        var field = typeof(SkillRecord).GetField("cachedTotallyDisabled",
-            BindingFlags.NonPublic | BindingFlags.Instance);
-        foreach (var record in pawn.skills.skills)
-        {
-            field?.SetValue(record, BoolUnknown.Unknown);
-        }
-    }
-
     /*
      * Check if a pawn can be recruited as a mercenary
      */
@@ -3134,5 +3110,32 @@ internal static class Utils
         appFoundTex = Resources.Load<Texture2D>(path);
 
         return appFoundTex != null;
+    }
+
+    extension(Pawn pawn)
+    {
+        private void ClearCachedDisabledWorkTypes()
+        {
+            if (pawn != null)
+            {
+                typeof(Pawn).GetField("cachedDisabledWorkTypes", BindingFlags.Instance | BindingFlags.NonPublic)
+                    ?.SetValue(pawn, null);
+            }
+        }
+
+        private void ClearCachedDisabledSkillRecords()
+        {
+            if (pawn.skills is not { skills: not null })
+            {
+                return;
+            }
+
+            var field = typeof(SkillRecord).GetField("cachedTotallyDisabled",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            foreach (var record in pawn.skills.skills)
+            {
+                field?.SetValue(record, BoolUnknown.Unknown);
+            }
+        }
     }
 }

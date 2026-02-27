@@ -1,17 +1,17 @@
 # [Mercenaries For Me (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3590126230)
 
-![Image](https://i.postimg.cc/1X4HT06h/Info.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of aRandomKiwis mod https://steamcommunity.com/sharedfiles/filedetails/?id=1832318107
 based on the 1.5 version by Ionfrigate12345 https://steamcommunity.com/sharedfiles/filedetails/?id=3260564043
 
-![Image](https://i.postimg.cc/8csH3dWV/Notice.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.postimg.cc/hvhrw8xB/Original-Description.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
-![Image](https://i.postimg.cc/9XRTyb0B/TEBxhcE.jpg)
+![Image](https://img.litet.net/TEBxhcE.jpg)
 
-![Image](https://i.postimg.cc/ry0W5jsW/w46hQrt.png)
+![Image](https://img.litet.net/w46hQrt.png)
 
 **WORKS WITH SAVES (Need [Faction discovery mod](https://steamcommunity.com/sharedfiles/filedetails/?id=751841890))**
 
@@ -31,13 +31,13 @@ Fully customizable.
 
 Please [read the FAQ topic before asking questions](https://steamcommunity.com/workshop/filedetails/discussion/1832318107/1643171537290820065/)
 
-[![Image](https://i.postimg.cc/MZMR15H7/wj2Hdwq.png)](http://ko-fi.com/arandomkiwi)
+[![Image](https://img.litet.net/wj2Hdwq.png)](http://ko-fi.com/arandomkiwi)
 
-![Image](https://i.postimg.cc/G38YvKtJ/nR4asUL.png)
+![Image](https://img.litet.net/nR4asUL.png)
 
 The United Space Force Mercenaries, is a galactic conglomerate of companies specialized in military support for planets in their area of influence, mainly providing mercenaries rental and orbital support services (powerbeam targetting).
 
-![Image](https://i.postimg.cc/dQkdG63B/nPvvhvi.png)
+![Image](https://img.litet.net/nPvvhvi.png)
 
 The Iron Alliance is a medieval mercenary company that is part of the USFM conglomerate and present on your rimworld.
 For renting/hiring mercenaries, you can contact it throught three ways :
@@ -53,9 +53,9 @@ For any payment (bill, incidents involving payments,...) you need to send a cara
 
 **Note** : Medieval gears and armors showed on screenshots come from the mod [Medieval Times](https://steamcommunity.com/sharedfiles/filedetails/?id=732569232)
 
-![Image](https://i.postimg.cc/SQ28cdRL/ibSiFhx.png)
+![Image](https://img.litet.net/ibSiFhx.png)
 
-![Image](https://i.postimg.cc/nVj7q2rT/lpB4ACB.png)
+![Image](https://img.litet.net/lpB4ACB.png)
 
 
 
@@ -65,7 +65,7 @@ For any payment (bill, incidents involving payments,...) you need to send a cara
 
 
 
-![Image](https://i.postimg.cc/QN95cmCW/BPyqQGN.png)
+![Image](https://img.litet.net/BPyqQGN.png)
 
 
 
@@ -81,7 +81,7 @@ For any payment (bill, incidents involving payments,...) you need to send a cara
 
 
 
-![Image](https://i.postimg.cc/BZLD2pbF/05l0EFg.png)
+![Image](https://img.litet.net/05l0EFg.png)
 
 To get back your rented mercenaries, it's possible on the USFM Bill dialog you will receive each day 1 of new quadrum, click on the "Show income" then uncheck the checkbox at the right of mercenaries you want to get back.
 Or you can also recall your rented colonists by go on the "Hire" dialog and select colonists you want to go back before the end of their contract by clicking on the "Add colonist to recall" button, but you will have to pay the USFM its full salary for the current quadrum.
@@ -93,7 +93,7 @@ When you hire or rent mercenaries, you create a contract between you and the USF
 
 When the contract does not begin exactly at the quadrum start, a prorata is applied to the price so that you only pay from the moment the contract started, so for example if the contract start the day 6 of the current quadrum, you will pay only from 6 to 15 so 9 days not 15 days.
 
-![Image](https://i.postimg.cc/x8qR7GH9/Reporting-Issues.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
@@ -107,4 +107,4 @@ When the contract does not begin exactly at the quadrum start, a prorata is appl
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/MercenariesForMe?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3590126230) | tags:  payment,  guards,  workers
+[![Image](https://img.shields.io/github/v/release/emipa606/MercenariesForMe?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3590126230) | tags: guards, payment, workers

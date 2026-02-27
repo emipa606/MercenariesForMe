@@ -1,5 +1,8 @@
 # Changelog for MercenariesForMe
 
+1.6.4 - Should work better with No Power CommsConsole
+
+
 1.6.3 - Added dropdown support for the black/whitelisting items in the options for ease of use
 Used DeepL to update translations for German
 

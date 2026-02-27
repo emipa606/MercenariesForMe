@@ -19,6 +19,7 @@ public class Dispatcher : Window
     public Dispatcher(Pawn actor, Map map, Caravan caravan, ITrader trader = null)
     {
         this.trader = trader;
+
         this.actor = actor;
         this.map = map;
         this.caravan = caravan;
