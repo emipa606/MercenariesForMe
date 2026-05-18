@@ -36,4 +36,7 @@
   <Folder Name="/XML/1.6/Defs/WorldObjectDefs/">
     <File Path="../1.6/Defs/WorldObjectDefs/WorldObjects.xml" />
   </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Misc_Gameplay.xml" />
+  </Folder>
 </Solution>

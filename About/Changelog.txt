@@ -1,5 +1,8 @@
 # Changelog for MercenariesForMe
 
+1.6.5 - Fixed commander level mercenary hire
+
+
 1.6.4 - Should work better with No Power CommsConsole
 
 

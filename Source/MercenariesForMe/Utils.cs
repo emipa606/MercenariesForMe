@@ -705,11 +705,9 @@ internal static class Utils
 
                 if (p.health.hediffSet != null)
                 {
-                    var val = 1;
-                    if (bionicSource == 0)
-                    {
-                        val = 0;
-                    }
+                    // Keep added-part hediffs active. Setting severity to 0 can remove them,
+                    // which leaves freshly missing body parts behind.
+                    const int val = 1;
 
                     // ReSharper disable once ForCanBeConvertedToForeach
                     for (var i = 0; i < p.health.hediffSet.hediffs.Count; i++)
