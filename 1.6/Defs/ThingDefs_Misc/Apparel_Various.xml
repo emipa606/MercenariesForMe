@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>MFM_Apparel_USFMBasicShirt</defName>
@@ -17,8 +17,8 @@
       <li>Apparel</li>
     </thingCategories>
     <statBases>
-			<MaxHitPoints>150</MaxHitPoints>
-			<WorkToMake>1600</WorkToMake>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>1600</WorkToMake>
       <Mass>0.25</Mass>
       <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.22</StuffEffectMultiplierInsulation_Cold>
@@ -36,7 +36,7 @@
       </layers>
       <tags>
         <li>IndustrialBasic</li>
-		<li>USFM</li>
+        <li>USFM</li>
       </tags>
       <defaultOutfitTags>
         <li>Worker</li>
@@ -45,7 +45,6 @@
     </apparel>
     <colorGenerator Class="ColorGenerator_StandardApparel" />
   </ThingDef>
-  
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>MFM_Apparel_USFMBasicShirtCivil</defName>
     <label>USFM Civil T-shirt</label>
@@ -63,8 +62,8 @@
       <li>Apparel</li>
     </thingCategories>
     <statBases>
-			<MaxHitPoints>150</MaxHitPoints>
-			<WorkToMake>1600</WorkToMake>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>1600</WorkToMake>
       <Mass>0.25</Mass>
       <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.22</StuffEffectMultiplierInsulation_Cold>
@@ -82,7 +81,7 @@
       </layers>
       <tags>
         <li>IndustrialBasic</li>
-		<li>USFM</li>
+        <li>USFM</li>
       </tags>
       <defaultOutfitTags>
         <li>Worker</li>

@@ -1,11 +1,13 @@
-# [Mercenaries For Me (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3590126230)
+# [[1.6] Mercenaries For Me (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3590126230)
 
 ![Image](https://img.litet.net/logos/Info.png)
 
 Update of aRandomKiwis mod https://steamcommunity.com/sharedfiles/filedetails/?id=1832318107
 based on the 1.5 version by Ionfrigate12345 https://steamcommunity.com/sharedfiles/filedetails/?id=3260564043
 
-![Image](https://img.litet.net/logos/Notice.png)
+**The release of RimWorld 1.7 added a system where assets like textures and sounds can be cached to improve performance**.
+To avoid doubling the size of the mod, it was re-released with only this cache included, you can find the new version of this mod [here](https://steamcommunity.com/sharedfiles/filedetails/?id=3853130842).
+This version will not receive any further updates.
 	
 ![Image](https://img.litet.net/logos/OriginalDescription.png)
 
@@ -107,4 +109,4 @@ When the contract does not begin exactly at the quadrum start, a prorata is appl
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/MercenariesForMe?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3590126230) | tags: guards, payment, workers
+[![Image](https://img.shields.io/github/v/release/emipa606/MercenariesForMe?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3590126230) | guards, payment, workers
