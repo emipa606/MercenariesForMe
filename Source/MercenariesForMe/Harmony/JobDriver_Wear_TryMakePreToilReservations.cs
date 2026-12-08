@@ -5,7 +5,7 @@ using Verse;
 namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(JobDriver_Wear), nameof(JobDriver_Wear.TryMakePreToilReservations))]
-public class JobDriver_Wear_TryMakePreToilReservations
+public static class JobDriver_Wear_TryMakePreToilReservations
 {
     public static void Postfix(Pawn ___pawn, ref bool __result)
     {

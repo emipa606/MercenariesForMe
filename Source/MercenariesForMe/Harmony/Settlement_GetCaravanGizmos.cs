@@ -6,7 +6,7 @@ using Verse;
 namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(Settlement), nameof(Settlement.GetCaravanGizmos))]
-public class Settlement_GetCaravanGizmos
+public static class Settlement_GetCaravanGizmos
 {
     public static void Postfix(Settlement __instance, ref IEnumerable<Gizmo> __result, Caravan caravan)
     {

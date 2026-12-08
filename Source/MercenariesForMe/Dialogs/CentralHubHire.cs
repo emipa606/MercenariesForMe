@@ -372,13 +372,14 @@ public class CentralHubHire : Window
             nbMerc += wanted[index1] + wanted[index2] + wanted[index3] + wanted[index4] + wanted[index5];
         }
 
-        if (delivery == 2)
+        switch (delivery)
         {
-            shipping = nbMerc * Settings.transportQuickPrice;
-        }
-        else if (delivery == 1)
-        {
-            shipping = nbMerc * Settings.transportImmediatePrice;
+            case 2:
+                shipping = nbMerc * Settings.transportQuickPrice;
+                break;
+            case 1:
+                shipping = nbMerc * Settings.transportImmediatePrice;
+                break;
         }
 
         //Calculation of non-consumed days
@@ -388,35 +389,34 @@ public class CentralHubHire : Window
 
         //Material cost calculation
         var gearCostUnit = 0;
-        if (gear == 3)
+        switch (gear)
         {
-            gearCostUnit = Settings.priceGear3;
-        }
-        else if (gear == 2)
-        {
-            gearCostUnit = Settings.priceGear2;
-        }
-        else if (gear == 1)
-        {
-            gearCostUnit = Settings.priceGear1;
+            case 3:
+                gearCostUnit = Settings.priceGear3;
+                break;
+            case 2:
+                gearCostUnit = Settings.priceGear2;
+                break;
+            case 1:
+                gearCostUnit = Settings.priceGear1;
+                break;
         }
 
         var weaponCostUnit = 0;
-        if (weapon == 4)
+        switch (weapon)
         {
-            weaponCostUnit = Settings.priceWeapon4;
-        }
-        else if (weapon == 3)
-        {
-            weaponCostUnit = Settings.priceWeapon3;
-        }
-        else if (weapon == 2)
-        {
-            weaponCostUnit = Settings.priceWeapon2;
-        }
-        else if (weapon == 1)
-        {
-            weaponCostUnit = Settings.priceWeapon1;
+            case 4:
+                weaponCostUnit = Settings.priceWeapon4;
+                break;
+            case 3:
+                weaponCostUnit = Settings.priceWeapon3;
+                break;
+            case 2:
+                weaponCostUnit = Settings.priceWeapon2;
+                break;
+            case 1:
+                weaponCostUnit = Settings.priceWeapon1;
+                break;
         }
 
         var stuffCost = (nbMerc * gearCostUnit) + (weaponCostUnit * nbMerc);
@@ -622,13 +622,6 @@ public class CentralHubHire : Window
                 select el).Sum(t => t.stackCount);
             return;
         }
-
-        //if (trader == null)
-        //{
-        //    Log.Warning("Current trader is null");
-        //    Close();
-        //    return;
-        //}
 
         money = (from t in Utils.AllLocalSilverForTrade(map)
             where t.def == ThingDefOf.Silver

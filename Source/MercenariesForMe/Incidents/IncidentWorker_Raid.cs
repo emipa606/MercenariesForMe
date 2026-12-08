@@ -188,7 +188,7 @@ public class IncidentWorker_Raid : IncidentWorker_RaidEnemy
             var list4 = list3.MaxBy(x => x.Count);
             if (list4.Any())
             {
-                list2.Add(list4[0]);
+                list2.Add(list4?[0]);
             }
 
             foreach (var pawns in list3)

@@ -10,7 +10,7 @@ namespace aRandomKiwi.MFM;
     ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Ref, ArgumentType.Ref, ArgumentType.Normal,
     ArgumentType.Normal
 ])]
-public class InteractionWorker_RecruitAttempt_DoRecruit
+public static class InteractionWorker_RecruitAttempt_DoRecruit
 {
     public static void Postfix(Pawn recruitee)
     {

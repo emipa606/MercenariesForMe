@@ -6,7 +6,7 @@ using Verse;
 namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(Dialog_Trade), "CacheTradeables")]
-public class Dialog_Trade_CacheTradeables
+public static class Dialog_Trade_CacheTradeables
 {
     public static void Postfix(ref List<Tradeable> ___cachedTradeables)
     {

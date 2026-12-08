@@ -447,10 +447,10 @@ public class CentralHubRent : Window
 
                 //Money shipments
                 var thing = ThingMaker.MakeThing(ThingDefOf.Silver);
-                //Money payment
-                if (toPay < 0)
+                switch (toPay)
                 {
-                    if (caravan == null)
+                    //Money payment
+                    case < 0 when caravan == null:
                     {
                         if (Utils.modernUSFM())
                         {
@@ -460,16 +460,14 @@ public class CentralHubRent : Window
                         {
                             Utils.payLocalSilver(Math.Abs(toPay), map, trader);
                         }
+
+                        break;
                     }
-                    else
-                    {
+                    case < 0:
                         Utils.caravanPayCost(caravan, Math.Abs(toPay));
-                    }
-                }
-                //Money shipments
-                else if (toPay > 0)
-                {
-                    if (Utils.modernUSFM())
+                        break;
+                    //Money shipments
+                    case > 0 when Utils.modernUSFM():
                     {
                         thing.stackCount = salary - salaryNonConsumed;
                         var dropSpot = DropCellFinder.TradeDropSpot(map);
@@ -482,18 +480,24 @@ public class CentralHubRent : Window
                         Find.LetterStack.ReceiveLetter("MFM_LetterRentedMercPaid".Translate(Utils.getUSFMLabel()),
                             "MFM_LetterRentedMercPaidDesc".Translate(salary - salaryNonConsumed, Utils.getUSFMLabel()),
                             LetterDefOf.PositiveEvent, new LookTargets(dropSpot, map));
+                        break;
                     }
-                    else
+                    case > 0:
                     {
                         //Planning caravan delivery
-                        var data = new Dictionary<string, int>
+                        if (map != null)
                         {
-                            ["map"] = map.uniqueID,
-                            ["silver"] = salary - salaryNonConsumed
-                        };
+                            var data = new Dictionary<string, int>
+                            {
+                                ["map"] = map.uniqueID,
+                                ["silver"] = salary - salaryNonConsumed
+                            };
 
-                        Utils.GCMFM.addPendingMedievalCaravan(0, data,
-                            "MFM_LetterArrivedMedievalCaravanDeliveryRentedMercSilver".Translate());
+                            Utils.GCMFM.addPendingMedievalCaravan(0, data,
+                                "MFM_LetterArrivedMedievalCaravanDeliveryRentedMercSilver".Translate());
+                        }
+
+                        break;
                     }
                 }
 
@@ -527,18 +531,16 @@ public class CentralHubRent : Window
         var opts = new List<FloatMenuOption>();
         IEnumerable<Pawn> pawnSource;
 
-        if (actor == null && caravan == null)
+        switch (actor)
         {
-            return;
-        }
-
-        if (actor == null && caravan != null)
-        {
-            pawnSource = caravan.pawns;
-        }
-        else
-        {
-            pawnSource = map.mapPawns.FreeColonistsSpawned;
+            case null when caravan == null:
+                return;
+            case null when caravan != null:
+                pawnSource = caravan.pawns;
+                break;
+            default:
+                pawnSource = map.mapPawns.FreeColonistsSpawned;
+                break;
         }
 
         foreach (var pawn in pawnSource.OrderBy(p => p.LabelCap))

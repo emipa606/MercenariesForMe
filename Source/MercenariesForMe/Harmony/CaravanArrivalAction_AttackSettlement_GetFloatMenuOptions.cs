@@ -7,7 +7,7 @@ namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(CaravanArrivalAction_AttackSettlement),
     nameof(CaravanArrivalAction_AttackSettlement.GetFloatMenuOptions))]
-public class CaravanArrivalAction_AttackSettlement_GetFloatMenuOptions
+public static class CaravanArrivalAction_AttackSettlement_GetFloatMenuOptions
 {
     [HarmonyPostfix]
     public static void Postfix(ref IEnumerable<FloatMenuOption> __result, Settlement settlement)

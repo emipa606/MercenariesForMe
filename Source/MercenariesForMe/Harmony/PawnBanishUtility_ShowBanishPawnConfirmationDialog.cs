@@ -5,7 +5,7 @@ using Verse;
 namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(PawnBanishUtility), nameof(PawnBanishUtility.ShowBanishPawnConfirmationDialog))]
-public class PawnBanishUtility_ShowBanishPawnConfirmationDialog
+public static class PawnBanishUtility_ShowBanishPawnConfirmationDialog
 {
     public static bool Prefix(Pawn pawn)
     {

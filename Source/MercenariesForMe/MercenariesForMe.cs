@@ -22,7 +22,8 @@ internal class MercenariesForMe : Mod
         GetSettings<Settings>();
 
         var assemblyCE = AppDomain.CurrentDomain.GetAssemblies()
-            .FirstOrDefault(assembly => assembly.FullName.ToLower().StartsWith("combatextended"));
+            .FirstOrDefault(assembly =>
+                assembly.FullName != null && assembly.FullName.ToLower().StartsWith("combatextended"));
         if (assemblyCE != null)
         {
             Utils.CELOADED = true;
@@ -30,7 +31,8 @@ internal class MercenariesForMe : Mod
         }
 
         var assemblyMSE = AppDomain.CurrentDomain.GetAssemblies()
-            .FirstOrDefault(assembly => assembly.FullName.ToLower().StartsWith("orenomse"));
+            .FirstOrDefault(assembly =>
+                assembly.FullName != null && assembly.FullName.ToLower().StartsWith("orenomse"));
         if (assemblyMSE != null)
         {
             Utils.MSELOADED = true;

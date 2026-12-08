@@ -220,14 +220,12 @@ internal static class Utils
             return MercenaryLevel.Recruit;
         }
 
-        if (skill.Level <= 10)
+        switch (skill.Level)
         {
-            return MercenaryLevel.Confirmed;
-        }
-
-        if (skill.Level <= 15)
-        {
-            return MercenaryLevel.Veteran;
+            case <= 10:
+                return MercenaryLevel.Confirmed;
+            case <= 15:
+                return MercenaryLevel.Veteran;
         }
 
         if (skill.Level <= 18 || !modernUSFM())
@@ -324,7 +322,6 @@ internal static class Utils
 
         pawnKindDef ??= PawnKindDefOf.AncientSoldier;
 
-        //Pawn p = PawnGenerator.GeneratePawn(pawnKindDef, Faction.OfPlayer);
         var pgr = new PawnGenerationRequest(pawnKindDef, Faction.OfPlayer, PawnGenerationContext.NonPlayer, -1, false,
             false, false, false, true, 1, true, false, true, true, false)
         {
@@ -352,8 +349,6 @@ internal static class Utils
         {
             p.ageTracker.AgeBiologicalTicks = (long)(Rand.Range(Settings.minAge, Settings.maxAge) * 3600000f);
         }
-
-        //p.workSettings.EnableAndInitialize();
 
         /**************************************** Traits ***************************************************/
         //Removal of traits that do not comply with mercenary conditions (pyromaniac, nudist, ...)
@@ -437,7 +432,6 @@ internal static class Utils
             case MercenaryLevel.Cyborg:
                 compUSFM.guarantee = Settings.guaranteeCyborg;
                 //Cyborg, we're going to replace all the parts of her body with prostheses
-                //List<Hediff> addedHeddiffs = new List<Hediff>();
 
                 var allParts = p.def.race.body.AllParts;
                 var bionicSource = Settings.getBionicSource();
@@ -596,7 +590,8 @@ internal static class Utils
                             {
                                 h = DefDatabase<HediffDef>.GetNamed("Trunken_hediff_ElasticAchilles");
                             }
-                            else if (p.def != null && bp.def.tags.Contains(BodyPartTagDefOf.EatingSource) && !MSELOADED)
+                            else if (p.def != null && bp.def != null &&
+                                     bp.def.tags.Contains(BodyPartTagDefOf.EatingSource) && !MSELOADED)
                             {
                                 h = DefDatabase<HediffDef>.GetNamed("BionicStomach");
                             }
@@ -652,7 +647,8 @@ internal static class Utils
                             {
                                 h = DefDatabase<HediffDef>.GetNamed("EvolvedLeg");
                             }
-                            else if (p.def != null && bp.def.tags.Contains(BodyPartTagDefOf.EatingSource) && !MSELOADED)
+                            else if (p.def != null && bp.def != null &&
+                                     bp.def.tags.Contains(BodyPartTagDefOf.EatingSource) && !MSELOADED)
                             {
                                 h = DefDatabase<HediffDef>.GetNamed("EvolvedStomach");
                             }
@@ -677,30 +673,6 @@ internal static class Utils
                         p.health.AddHediff(h, bp);
                     }
                 }
-                //HediffWithComps hediff_BodyPartModule = (HediffWithComps)HediffMaker.MakeHediff(DefDatabase<HediffDef>.GetNamed("ArchotechEye"), p, BodyPartDefOf.Eye);
-                //p.health.hediffSet.AddDirect()
-
-                /*parts.Add(BodyPartDefOf.Eye);
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("ArchotechEye"), parts, false, 2);
-                parts.Clear();
-                parts.Add(BodyPartDefOf.Heart);
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("BionicHeart"), parts);
-                parts.Clear();
-                parts.Add(BodyPartDefOf.Arm);
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("ArchotechArm"), parts, false, 2);
-                parts.Clear();
-                parts.Add(BodyPartDefOf.Leg);
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("ArchotechLeg"), parts, false, 2);
-                parts.Clear();
-                parts.Add(BodyPartDefOf.Stomach);
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("BionicStomach"), parts);
-                parts.Clear();
-                parts.Add(DefDatabase<BodyPartDef>.GetNamed("Ear"));
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("BionicEar"), parts, false,2);
-                parts.Clear();
-                parts.Add(DefDatabase<BodyPartDef>.GetNamed("Spine"));
-                HediffGiverUtility.TryApply(p, DefDatabase<HediffDef>.GetNamed("BionicSpine"), parts);
-                */
 
 
                 if (p.health.hediffSet != null)
@@ -732,7 +704,6 @@ internal static class Utils
 
         if (skill == null || skillMeleeGen == null || skillShootGen == null)
         {
-            //Log.Error("GenerateMerc : unable to find related skill");
             return null;
         }
 
@@ -807,8 +778,6 @@ internal static class Utils
         {
             Log.Message($"[MFM] {e.Message}");
         }
-
-        //Pawn pawn = (Pawn)GenSpawn.Spawn(newThing, Find.CurrentMap.Center, Find.CurrentMap, WipeMode.Vanish);
 
         return p;
     }
@@ -1180,58 +1149,46 @@ internal static class Utils
         var layers = new List<ApparelLayerDef>();
         var blacklistedLayers = new List<ApparelLayerDef>();
 
-        if (gear == 3)
+        switch (gear)
         {
-            if (modernUSFM())
-            {
+            case 3 when modernUSFM():
                 min = 600;
                 max = 999999;
                 minHat = 600;
                 maxHat = 999999;
-            }
-            else
-            {
+                break;
+            case 3:
                 min = 400;
                 max = 999999;
                 minHat = 100;
                 maxHat = 999999;
-            }
-        }
-        else if (gear == 2)
-        {
-            if (modernUSFM())
-            {
+                break;
+            case 2 when modernUSFM():
                 min = 220;
                 max = 599;
                 minHat = 220;
                 maxHat = 599;
                 blacklist.Add("Apparel_FlakVest");
-            }
-            else
-            {
+                break;
+            case 2:
                 max = 249;
                 min = 100;
                 minHat = 50;
                 maxHat = 99;
-            }
-        }
-        else if (gear == 1)
-        {
-            if (modernUSFM())
-            {
+                break;
+            case 1 when modernUSFM():
                 min = 1;
                 max = 219;
                 minHat = 1;
                 maxHat = 219;
                 whitelist.Add("Apparel_FlakVest");
-            }
-            else
-            {
+                break;
+            case 1:
                 min = 1;
                 max = 99;
                 minHat = 1;
                 maxHat = 49;
-            }
+                break;
         }
 
         if (gear != 0)
@@ -1321,7 +1278,6 @@ internal static class Utils
                     blacklistedLayers);
                 if (td != null)
                 {
-                    //Log.Message(td.defName);
                     clothe = (Apparel)ThingMaker.MakeThing(td, GenStuff.DefaultStuffFor(td));
                     if (clothe != null)
                     {
@@ -1725,17 +1681,6 @@ internal static class Utils
 
     public static Map getRandomMapOfPlayer()
     {
-        //Commenté par Ionfrigate pour update 1.5: Cette fonction n'est pas "Random", en plus elle n'exclut pas les map SOS2 / Rimnauts 2. J'utilise ma propre fonction à la place.
-        /*Map ret = null;
-        foreach(var map in Find.Maps)
-        {
-            if (map.IsPlayerHome)
-            {
-                ret = map;
-                break;
-            }
-        }
-        return ret;*/
         return HarmonyUtils.GetPlayerMainColonyMap(true, false);
     }
 
@@ -1930,7 +1875,6 @@ internal static class Utils
                 continue;
             }
 
-            //Log.Message("=>>" + s.def.defName);
             ret = false;
             break;
         }
@@ -2010,10 +1954,6 @@ internal static class Utils
      */
     public static Quadrum getCurrentQuad()
     {
-        /*Map map = Find.CurrentMap;
-        if (Utils.getRandomMapOfPlayer() != null)
-            map = Utils.getRandomMapOfPlayer();*/
-
         return GenDate.Quadrum(Find.TickManager.TicksAbs, 0);
     }
 
@@ -2180,14 +2120,6 @@ internal static class Utils
 
             var priceOK = x.BaseMarketValue >= min && x.BaseMarketValue <= max;
 
-            /*if (layersOk
-            && bodyPartOK
-            && ((priceOK && !priceBlacklist.Contains(x.defName)) || (!priceOK && priceWhitelist.Contains(x.defName)))
-            && ((medievalMode && x.techLevel <= TechLevel.Medieval) || (!medievalMode && (x.techLevel > TechLevel.Medieval || intMedievalStuffException.Contains(x.defName)))))
-            {
-                Log.Message("=>" + x.defName + " " + x.BaseMarketValue + " " + bodyPartOK + " " + layersOk + " " + (x.apparel.bodyPartGroups.Contains(body) || (body2 != null && x.apparel.bodyPartGroups.Contains(body2))) + " " + ((priceOK && !priceBlacklist.Contains(x.defName)) || (!priceOK && priceWhitelist.Contains(x.defName))) + " " + ((medievalMode && x.techLevel <= TechLevel.Medieval) || (!medievalMode && (x.techLevel > TechLevel.Medieval || intMedievalStuffException.Contains(x.defName)))));
-            }*/
-
             return layersOk
                    && apparelCanBeWearedBy(x, p)
                    && bodyPartOK
@@ -2228,7 +2160,6 @@ internal static class Utils
         }
 
         var cdef = ret.RandomElement();
-        //Log.Message(cdef.defName + " " + cdef.BaseMarketValue+" "+(!intBlacklistedWeapons.Contains(cdef.defName)));
         return cdef.defName;
     }
 
@@ -2359,8 +2290,6 @@ internal static class Utils
 
         //the adjustment is only carried out on 50% of the score we bring the adjustment to a value between 0 and 1
         var adjust = Math.Min(1.0f, getPawnScoreBasic(pawn) + 0.5f);
-
-        //Log.Message(pawn.LabelCap+" " + adjust.ToString()+" ( "+lvlConsciousness+" "+lvlManipulation+" "+lvlMoving+" "+lvlSight+" )");
 
         return score * adjust;
     }
@@ -2524,7 +2453,6 @@ internal static class Utils
 
         if (modernUSFM())
         {
-            //if(!RCellFinder.TryFindRandomPawnEntryCell(out dropCellNear, map, CellFinder.EdgeRoadChance_Hostile, false, null))
             dropCellNear = DropCellFinder.FindRaidDropCenterDistant(map);
             if (!dropCellNear.IsValid)
             {
@@ -2616,7 +2544,6 @@ internal static class Utils
         {
             points = 50;
         }
-        //points = 1000;
 
         var list = PawnGroupMakerUtility.GeneratePawns(new PawnGroupMakerParms
         {
@@ -2649,12 +2576,6 @@ internal static class Utils
         //Spawn things
         DropPodUtility.DropThingsNear(spawnCenter, map, thingsToSpawn, 0, true, false, false);
 
-        /*foreach (var ts in thingsToSpawn)
-        {
-
-            GenSpawn.Spawn(ts, spawnCenter, map, WipeMode.Vanish);
-        }*/
-
         if (list.Count == 0)
         {
             return false;
@@ -2662,7 +2583,6 @@ internal static class Utils
 
         var lordJob = new LordJob_TravelAndExit(travelDest);
         LordMaker.MakeNewLord(faction, lordJob, map, list);
-        //PawnRelationUtility.Notify_PawnsSeenByPlayer_Letter_Send(list, "LetterRelatedPawnsNeutralGroup".Translate(Faction.OfPlayer.def.pawnsPlural), LetterDefOf.NeutralEvent, true, true);
 
         spawnedThings = spawnCenter;
         return true;
@@ -3101,7 +3021,7 @@ internal static class Utils
         //Check RW texture mods
         if (appFoundTex != null)
         {
-            return appFoundTex != null;
+            return true;
         }
 
         path = GenFilePaths.ContentPath<Texture2D>() + path;

@@ -230,18 +230,16 @@ public class RestitutionOfPrisoners : Window
         var opts = new List<FloatMenuOption>();
         IEnumerable<Pawn> pawnSource;
 
-        if (actor == null && caravan == null)
+        switch (actor)
         {
-            return;
-        }
-
-        if (actor == null && caravan != null)
-        {
-            pawnSource = caravan.pawns;
-        }
-        else
-        {
-            pawnSource = map.mapPawns.FreeColonistsAndPrisonersSpawned;
+            case null when caravan == null:
+                return;
+            case null when caravan != null:
+                pawnSource = caravan.pawns;
+                break;
+            default:
+                pawnSource = map.mapPawns.FreeColonistsAndPrisonersSpawned;
+                break;
         }
 
         foreach (var pawn in pawnSource.OrderBy(p => p.LabelCap))

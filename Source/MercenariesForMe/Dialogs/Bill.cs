@@ -883,22 +883,17 @@ public class Bill : Window
 
     private void processSilver(Map map, int price)
     {
-        //Cash withdrawal
-        if (price < 0)
+        switch (price)
         {
-            if (!Utils.modernUSFM())
-            {
+            //Cash withdrawal
+            case < 0 when !Utils.modernUSFM():
                 Utils.caravanPayCost(caravanOverSOP, price);
-            }
-            else
-            {
+                break;
+            case < 0:
                 TradeUtility.LaunchSilver(map, Math.Abs(price));
-            }
-        }
-        //Money return
-        else if (price > 0)
-        {
-            if (!Utils.modernUSFM())
+                break;
+            //Money return
+            case > 0 when !Utils.modernUSFM():
             {
                 var wanted = new Dictionary<string, int>
                 {
@@ -907,8 +902,9 @@ public class Bill : Window
                 };
                 Utils.GCMFM.addPendingMedievalCaravan(0, wanted,
                     "MFM_LetterRentedMercPaidDesc".Translate(price, Utils.getUSFMLabel()));
+                break;
             }
-            else
+            case > 0:
             {
                 var thing = ThingMaker.MakeThing(ThingDefOf.Silver);
                 thing.stackCount = price;
@@ -923,6 +919,7 @@ public class Bill : Window
                     "MFM_LetterRentedMercPaidDesc".Translate(price, Utils.getUSFMLabel()), LetterDefOf.PositiveEvent,
                     new LookTargets(dropSpot, map));
                 TradeUtility.SpawnDropPod(dropSpot, map, thing);
+                break;
             }
         }
     }

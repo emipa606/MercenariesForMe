@@ -110,7 +110,6 @@ public class ChoiceLetter_Bill : ChoiceLetter_UnRemovable
 
     public override void OpenLetter()
     {
-        //if (!base.ArchivedOnly)
         Find.WindowStack.Add(new Bill(this));
     }
 }

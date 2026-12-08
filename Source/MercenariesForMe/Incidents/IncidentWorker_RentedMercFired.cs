@@ -41,7 +41,7 @@ public class IncidentWorker_RentedMercFired : IncidentWorker
             //Mercenary return via droppod
             var map = Utils.getRandomMapOfPlayer();
 
-            //Patch avec SOS2: Si c'est une map spatiale SOS2 / Rimnauts 2, on prendra une autre --Par Ionfrigate12345:
+            //Patch avec SOS2 : Si c'est une map spatiale SOS2 / Rimnauts 2, on prendra une autre --Par Ionfrigate12345:
             if (HarmonyUtils.IsSOS2OrRimNauts2SpaceMap(map))
             {
                 map = HarmonyUtils.GetPlayerMainColonyMap(true, false);

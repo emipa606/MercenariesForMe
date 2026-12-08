@@ -3,7 +3,7 @@ using Verse;
 
 namespace aRandomKiwi.MFM;
 
-internal class HarmonyUtils
+internal static class HarmonyUtils
 {
     private static bool IsSOS2SpaceMap(Map map)
     {

@@ -246,14 +246,14 @@ public class Comp_USFM : ThingComp
 
         //Inc nb hour or correct mood if applicable
         var pawn = (Pawn)parent;
-        if (pawn.needs.mood.CurLevel >= 0.65f)
+        switch (pawn.needs.mood.CurLevel)
         {
-            quadNbHourMoodOK += increment;
-        }
-
-        if (pawn.needs.mood.CurLevel <= 0.35f)
-        {
-            quadNbHourMoodBad += increment;
+            case >= 0.65f:
+                quadNbHourMoodOK += increment;
+                break;
+            case <= 0.35f:
+                quadNbHourMoodBad += increment;
+                break;
         }
     }
 

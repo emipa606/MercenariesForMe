@@ -9,15 +9,15 @@ namespace aRandomKiwi.MFM;
 [StaticConstructorOnStartup]
 internal static class Tex
 {
-    public static List<PawnKindDef> AvailablePawnKinds;
+    public static readonly List<PawnKindDef> AvailablePawnKinds;
 
-    public static List<TraitDef> AvailableTraits;
+    public static readonly List<TraitDef> AvailableTraits;
 
-    public static List<HediffDef> AvailableHediffs;
+    public static readonly List<HediffDef> AvailableHediffs;
 
-    public static List<ThingDef> AvailableWeapons;
+    public static readonly List<ThingDef> AvailableWeapons;
 
-    public static List<string> AvailableTraitDegrees;
+    public static readonly List<string> AvailableTraitDegrees;
 
 
     public static readonly Material artist = MaterialPool.MatFrom("UI/MFM_Artist", ShaderDatabase.MetaOverlay);

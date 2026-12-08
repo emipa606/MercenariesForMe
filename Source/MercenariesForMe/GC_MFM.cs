@@ -10,6 +10,7 @@ namespace aRandomKiwi.MFM;
 public class GC_MFM : GameComponent
 {
     private readonly Game game;
+    private int GTFirstDiscount;
     private bool billInProgress;
 
     private bool counterOfferInProgress;
@@ -18,7 +19,6 @@ public class GC_MFM : GameComponent
     private Dictionary<string, float> discounts = new();
 
     public Faction factionIronAlliance;
-    private int GTFirstDiscount;
     private int lastQuad = -1;
     private List<Pawn> listerRentedMercenaries = [];
 
@@ -795,7 +795,7 @@ public class GC_MFM : GameComponent
 
             map ??= Find.CurrentMap;
 
-            //Patch avec SOS2: Si c'est une map spatiale SOS2, on prendra une autre --Par Ionfrigate12345:
+            //Patch avec SOS2 : Si c'est une map spatiale SOS2, on prendra une autre —Par Ionfrigate12345 :
             if (HarmonyUtils.IsSOS2OrRimNauts2SpaceMap(map))
             {
                 map = HarmonyUtils.GetPlayerMainColonyMap(true, false);
@@ -1076,7 +1076,7 @@ public class GC_MFM : GameComponent
             map = Utils.getMapFromUID(value) ?? Utils.getRandomMapOfPlayer();
         }
 
-        //Patch avec SOS2: Si c'est une map spatiale SOS2, on prendra une autre --Par Ionfrigate12345:
+        //Patch avec SOS2 : Si c'est une map spatiale SOS2, on prendra une autre —Par Ionfrigate12345 :
         if (HarmonyUtils.IsSOS2OrRimNauts2SpaceMap(map))
         {
             map = HarmonyUtils.GetPlayerMainColonyMap(true, false);

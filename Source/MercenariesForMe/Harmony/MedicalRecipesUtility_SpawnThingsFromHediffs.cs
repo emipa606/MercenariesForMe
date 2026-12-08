@@ -6,7 +6,7 @@ using Verse;
 namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(MedicalRecipesUtility), nameof(MedicalRecipesUtility.SpawnThingsFromHediffs))]
-public class MedicalRecipesUtility_SpawnThingsFromHediffs
+public static class MedicalRecipesUtility_SpawnThingsFromHediffs
 {
     public static bool Prefix(Pawn pawn, BodyPartRecord part, IntVec3 pos, Map map)
     {

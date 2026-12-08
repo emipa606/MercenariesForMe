@@ -5,7 +5,7 @@ using Verse;
 namespace aRandomKiwi.MFM;
 
 [HarmonyPatch(typeof(MedicalRecipesUtility), nameof(MedicalRecipesUtility.SpawnNaturalPartIfClean))]
-public class MedicalRecipesUtility_SpawnNaturalPartIfClean
+public static class MedicalRecipesUtility_SpawnNaturalPartIfClean
 {
     public static bool Prefix(Pawn pawn, BodyPartRecord part, IntVec3 pos, Map map)
     {
